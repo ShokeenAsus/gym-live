@@ -1,22 +1,24 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Gym Live</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6f5f2,#0e0e0f);--ink:light-dark(#141414,#ededea);--ink2:light-dark(#c9c7c1,#3a3a3c);--mute:light-dark(#8b8a85,#7d7d79);--line:light-dark(#e7e5e0,#222224);--soft:light-dark(#efede8,#18181a);--acc:light-dark(#5b8a72,#8fc0a5);--warn:light-dark(#b8873b,#d9a95a)}
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f2,#0e0e0f);--ink:light-dark(#141414,#ededea);--ink2:light-dark(#cfcdc7,#3a3a3c);--mute:light-dark(#8b8a85,#7d7d79);--line:light-dark(#e7e5e0,#222224);--soft:light-dark(#edebe6,#1a1a1c);--acc:light-dark(#5b8a72,#8fc0a5);--warn:light-dark(#c98a3a,#e0a95e)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0;padding:0}
 button:focus-visible,input:focus-visible,select:focus-visible,.row:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:8px}
 input,select{font-size:16px;min-height:44px;background:transparent;border:0;border-bottom:1px solid var(--line);padding:0 2px;border-radius:0;outline:0;transition:border-color .2s}
-input:focus,select:focus{border-color:var(--ink)}
-input::placeholder{color:var(--mute)}
-h2{font-size:12px;font-weight:500;letter-spacing:.04em;color:var(--mute);margin:0 0 18px}
+input:focus,select:focus{border-color:var(--ink)}input::placeholder{color:var(--mute)}
+h2{font-size:12px;font-weight:500;letter-spacing:.04em;color:var(--mute);margin:0 0 16px}
 .mute{color:var(--mute)}.sm{font-size:13px}
 .link{font-size:13px;color:var(--mute);min-height:32px;transition:color .2s}.link:hover{color:var(--ink)}
+.btn{min-height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:500;font-size:14px;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink2)}
 .note{font-size:14px;padding:12px 16px;border-radius:12px;background:var(--soft);margin-bottom:24px}
+.blk{margin-top:56px}.blk:first-child{margin-top:0}#mine{margin-top:56px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -26,130 +28,209 @@ h2{font-size:12px;font-weight:500;letter-spacing:.04em;color:var(--mute);margin:
 .mark{width:56px;height:56px;margin:0 auto 28px}
 #gate h1{font-weight:300;font-size:40px;letter-spacing:-.02em;margin:0}
 #gate p{color:var(--mute);margin:10px auto 36px;max-width:300px}
-#signin{min-height:50px;padding:0 28px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:500;transition:opacity .2s}#signin:hover{opacity:.85}
 #gateErr{color:var(--warn);font-size:14px;min-height:1.5em;margin-top:16px}
 </style>
 <section id="gate"><div>
 <svg class="mark" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="none" stroke="var(--line)" stroke-width="1.5"/><circle cx="28" cy="28" r="26" fill="none" stroke="var(--acc)" stroke-width="1.5" stroke-dasharray="163.4" stroke-dashoffset="54" stroke-linecap="round" transform="rotate(-90 28 28)"/></svg>
 <h1>gym live</h1><p>Track your workouts. See when friends are training.</p>
-<button id="signin">Continue with Google</button><p id="gateErr" role="alert"></p></div></section>
+<button id="signin" class="btn" style="min-height:50px;padding:0 28px">Continue with Google</button><p id="gateErr" role="alert"></p></div></section>
 
 <div id="app" hidden>
 <style>
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;padding:22px max(5vw,20px);max-width:1180px;margin:0 auto}
-.word{font-weight:500;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
-.word i{width:8px;height:8px;border-radius:50%;background:var(--acc)}
-.me{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap}
-#myName{font-weight:500}
-.code{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:8px}
-.code b{font-weight:500;color:var(--ink);letter-spacing:.14em;font-variant-numeric:tabular-nums}
-#nickForm{display:flex;gap:10px;align-items:center}#nickForm input{width:160px;min-height:36px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px 20px;flex-wrap:wrap;padding:max(18px,env(safe-area-inset-top)) max(5vw,20px) 18px;max-width:720px;margin:0 auto}
+.word{font-weight:500;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}.word i{width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.me{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap}
+.who{display:flex;align-items:center;gap:10px;font-weight:500}
+#nickForm{display:flex;gap:10px;align-items:center}#nickForm input{width:150px;min-height:36px}
+.av{position:relative;width:var(--s);height:var(--s);border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none}
+.av b{font-weight:500;font-size:calc(var(--s)*.4);color:var(--mute)}
+.av img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.av.live{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--acc)}
+.av.live::after{content:"";position:absolute;right:-1px;bottom:-1px;width:28%;height:28%;border-radius:50%;background:var(--acc);border:2px solid var(--bg)}
+.av.stale{box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--warn)}
+main{max-width:720px;margin:0 auto;padding:8px max(5vw,20px) calc(120px + env(safe-area-inset-bottom))}
 </style>
 <header class="top"><div class="word"><i></i>gym live</div>
-<div class="me"><span id="myName">You</span><button id="editNick" class="link">Edit</button>
+<div class="me"><span class="who"><span id="myAv"></span><span id="myName">You</span></span><button id="editNick" class="link">Edit</button>
 <form id="nickForm" hidden><input id="nickIn" maxlength="24" placeholder="Your name" aria-label="Your display name"><button class="link">Save</button></form>
-<span class="code">Code <b id="myCode">······</b><button id="copyCode" class="link">Copy</button></span><button id="signout" class="link">Sign out</button></div></header>
+<button id="signout" class="link">Sign out</button></div></header>
+<main>
+<div id="note" class="note" hidden></div>
 
 <style>
-main{max-width:1180px;margin:0 auto;padding:8px max(5vw,20px) 80px;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(40px,7vw,110px);align-items:start}
-.side{position:sticky;top:24px;text-align:center}
-.ring{position:relative;width:min(100%,300px);aspect-ratio:1;margin:12px auto 0;container-type:inline-size}
+.ring{position:relative;width:min(100%,290px);aspect-ratio:1;margin:8px auto 0;container-type:inline-size}
 .ring svg{position:absolute;inset:0;width:100%;height:100%}
 #arc{transition:stroke-dashoffset .8s cubic-bezier(.2,.7,.2,1)}
-.face{position:absolute;inset:0;display:grid;place-content:center;gap:6px}
+.face{position:absolute;inset:0;display:grid;place-content:center;gap:6px;text-align:center}
 .face .num{font-weight:200;font-size:clamp(34px,17cqw,54px);letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
-.face small{font-size:12px;color:var(--mute);letter-spacing:.02em}
-#phase{color:var(--acc)}
-#headline{font-weight:300;font-size:24px;letter-spacing:-.01em;margin:28px 0 4px}
-#sub{font-size:13px;color:var(--mute);margin:0 auto;max-width:300px}
-.types{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:26px 0 22px}
-.types button{font-size:13px;min-height:34px;padding:0 13px;border-radius:999px;color:var(--mute);transition:all .2s}
-.types button:hover{color:var(--ink)}
-.types button[aria-pressed=true]{color:var(--ink);background:var(--soft)}
-#go{width:100%;max-width:300px;min-height:52px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:500;letter-spacing:.01em;font-size:0;transition:all .25s}
-#go::after{content:"Start workout";font-size:15px}
-#go.on{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink2)}#go.on::after{content:"Finish workout"}
-.goal{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:18px;font-size:13px;color:var(--mute)}
+.face small{font-size:12px;color:var(--mute)}#phase{color:var(--acc)}
+.center{text-align:center}
+.sk{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:500;color:var(--warn);vertical-align:1px}.sk svg{width:12px;height:12px}
+#streakMini{margin-top:14px;font-size:13px}#streakMini .sk{font-size:13px}
+#headline{font-weight:300;font-size:24px;letter-spacing:-.01em;margin:22px 0 4px}
+#sub{font-size:13px;color:var(--mute);margin:0 auto;max-width:320px}
+.types{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:24px 0 20px}
+.chips button,.types button{flex:none;font-size:13px;min-height:34px;padding:0 13px;border-radius:999px;color:var(--mute);transition:color .2s,background .2s;white-space:nowrap}
+.chips button:hover,.types button:hover{color:var(--ink)}
+.chips button[aria-pressed=true],.types button[aria-pressed=true]{color:var(--ink);background:var(--soft)}
+#go{width:100%;max-width:300px;min-height:52px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:500;transition:all .25s}
+#go.on{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink2)}
+.goal{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:16px;font-size:13px;color:var(--mute)}
 .goal select{min-height:30px;font-size:13px;color:var(--ink);border:0;cursor:pointer}
-#stale{text-align:left}#stale input{width:60px;min-height:32px;text-align:center}#stale button{font-size:13px;text-decoration:underline;margin-left:8px}
-@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);gap:56px}.side{position:static}}
+#stale input{width:60px;min-height:32px;text-align:center}#stale button{font-size:13px;text-decoration:underline;margin-left:8px}
+.exrow{display:flex;gap:14px;align-items:end}.exrow input{flex:1}
+#exInfo{font-size:13px;color:var(--mute);min-height:20px;margin:8px 0 0}
+.chips{display:flex;gap:4px;overflow-x:auto;padding:12px 0 6px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.lib{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px;max-height:168px;overflow-y:auto}
+.lib button{font-size:13px;min-height:34px;padding:0 12px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s}
+.lib button:hover,.lib button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--ink)}
+.kr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:14px;align-items:end;margin-top:14px}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+td{padding:12px 0;border-bottom:1px solid var(--line)}td.r{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+#sets td:first-child{color:var(--mute);width:2.2em}
+.pr{font-size:11px;font-weight:600;color:var(--acc);margin-left:6px;letter-spacing:.04em}
 </style>
-<main>
-<section class="side">
- <div id="note" class="note" hidden></div>
+<section class="view" data-view="timer">
  <div id="stale" class="note" hidden>Timer running for <span id="staleFor"></span>. Keep <input id="staleMin" type="number" min="1" max="600" value="90" aria-label="Minutes to keep"> min<button id="staleKeep">Save</button><button id="staleAll">Keep all</button></div>
- <div class="ring" aria-label="Workout timer">
-  <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="80" fill="none" stroke="var(--line)" stroke-width="1.5"/>
-  <circle id="arc" cx="100" cy="100" r="80" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="502.65" stroke-dashoffset="502.65" transform="rotate(-90 100 100)"/></svg>
-  <div class="face"><small id="phase">Ready</small><span class="num" id="clock">00:00:00</span><small>today <span id="todayMe">0m</span></small></div>
+ <div class="center">
+  <div class="ring" aria-label="Workout timer"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="80" fill="none" stroke="var(--line)" stroke-width="1.5"/><circle id="arc" cx="100" cy="100" r="80" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="502.65" stroke-dashoffset="502.65" transform="rotate(-90 100 100)"/></svg>
+   <div class="face"><small id="phase">Ready</small><span class="num" id="clock">00:00:00</span><small>today <span id="todayMe">0m</span></small></div></div>
+  <div id="streakMini" class="mute"></div>
+  <h1 id="headline">Let's lift.</h1><p id="sub"></p>
+  <div class="types" id="types" role="group" aria-label="Workout type"></div>
+  <button id="go">Start workout</button>
+  <div class="goal"><label for="goalSel">Daily goal</label><select id="goalSel"><option value="30">30 min</option><option value="45">45 min</option><option value="60">1 hour</option><option value="90">1.5 hours</option><option value="120">2 hours</option></select><span>·</span><span id="goalTxt"></span></div>
  </div>
- <h1 id="headline">Let's lift.</h1><p id="sub"></p>
- <div class="types" id="types" role="group" aria-label="Workout type"></div>
- <button id="go" aria-label="Start or finish workout"></button>
- <div class="goal"><label for="goalSel">Daily goal</label><select id="goalSel"><option value="30">30 min</option><option value="45">45 min</option><option value="60">1 hour</option><option value="90">1.5 hours</option><option value="120">2 hours</option></select><span>·</span><span id="goalTxt"></span></div>
+ <div class="blk" style="margin-top:56px"><h2>This workout</h2><p class="mute sm" id="setHint" style="margin:-8px 0 0"></p>
+  <form id="setForm" hidden autocomplete="off">
+   <div class="exrow"><input id="exIn" placeholder="Search or type an exercise" aria-label="Exercise" maxlength="40"></div>
+   <div class="chips" id="libCats" role="group" aria-label="Muscle group"></div>
+   <div class="lib" id="libList"></div>
+   <p id="exInfo"></p>
+   <div class="kr"><input id="kgIn" type="number" step="0.5" min="0" inputmode="decimal" placeholder="kg" aria-label="Weight in kg"><input id="repIn" type="number" min="1" inputmode="numeric" placeholder="Reps" aria-label="Reps"><button class="btn">Add set</button></div>
+  </form>
+  <table><tbody id="sets"></tbody></table></div>
 </section>
 
 <style>
-.main{display:grid;gap:64px}
+.code{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;border-radius:16px;background:var(--soft);margin-bottom:28px}
+.code b{font-weight:300;font-size:26px;letter-spacing:.18em;font-variant-numeric:tabular-nums}
 .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.hd h2{margin:0}
-#addForm{display:flex;gap:16px;align-items:center;margin:14px 0 10px}#addForm input{flex:1;letter-spacing:.12em;text-transform:uppercase}#addForm input::placeholder{letter-spacing:0;text-transform:none}
-#addForm button{font-size:14px;font-weight:500;min-height:44px}
+.addf{display:flex;gap:14px;align-items:end;margin:12px 0 8px}.addf input{flex:1}
+.up input{letter-spacing:.12em;text-transform:uppercase}.up input::placeholder{letter-spacing:0;text-transform:none}
 .list{list-style:none;margin:0;padding:0}
-.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);cursor:pointer}
-.row[aria-current=true] .n{color:var(--acc)}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--ink2);position:relative}
-.dot.live{background:var(--acc)}.dot.live::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--acc);animation:ping 2s ease-out infinite}
-.dot.stale{background:var(--warn)}
-@keyframes ping{from{opacity:.8;transform:scale(.5)}to{opacity:0;transform:scale(1.5)}}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer}
 .row .n{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.row .s{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}.row .s.live{color:var(--acc)}
-.row .t{text-align:right;white-space:nowrap}.row .t .num{font-weight:300;font-size:20px;font-variant-numeric:tabular-nums}
-.row .t .sm{display:none}
-.x{font-size:12px;color:var(--mute);margin-left:10px;opacity:.5;min-height:28px}.x:hover{opacity:1;color:var(--ink)}
-.back{margin-top:22px}.back .row{grid-template-columns:auto minmax(0,1fr) auto}
+.row .s{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row .s.live{color:var(--acc)}.row .s.stale{color:var(--warn)}
+.row .t{text-align:right;white-space:nowrap}.row .t .num{font-weight:300;font-size:19px;font-variant-numeric:tabular-nums}
+.x{font-size:12px;color:var(--mute);margin-left:10px;opacity:.5;min-height:28px;min-width:20px}.x:hover{opacity:1;color:var(--ink)}
+.add{font-size:13px;font-weight:500;color:var(--acc);min-height:32px}
 .bars{display:grid;gap:14px}
-.bar{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr) 4.8em;gap:14px;align-items:center;font-size:14px}
+.bar{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 4.8em;gap:14px;align-items:center;font-size:14px}
 .bar .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bar .tr{height:4px;background:var(--line);border-radius:4px;overflow:hidden}.bar .fl{height:100%;border-radius:4px;transition:width .8s}
+.bar .tr{height:4px;background:var(--line);border-radius:4px;overflow:hidden}.bar .fl{display:block;height:100%;border-radius:4px;transition:width .8s}
 .bar .v{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
-.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:end;height:170px}
+.empty{font-size:14px;color:var(--mute);padding:14px 0}
+</style>
+<section class="view" data-view="friends" hidden>
+ <div class="code"><div><div class="sm mute">Your friend code</div><b id="myCode">······</b></div><button id="copyCode" class="btn ghost">Copy</button></div>
+ <div class="blk"><div class="hd"><h2>Friends</h2><span class="sm mute" id="liveCount"></span></div>
+  <form id="addForm" class="addf up"><input id="codeIn" maxlength="6" placeholder="Add a friend by code" aria-label="Friend's code" autocomplete="off"><button class="btn">Add</button></form>
+  <ul class="list" id="friends"></ul>
+  <div id="backWrap" hidden style="margin-top:28px"><h2 style="margin:0">Added you</h2><ul class="list" id="back"></ul></div></div>
+ <div class="blk"><h2>Today</h2><div class="bars" id="board"></div></div>
+</section>
+
+<style>
+.crew{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);cursor:pointer;width:100%;text-align:left}
+.crew .n{font-weight:500;font-size:16px}.crew .s{font-size:13px;color:var(--mute)}
+.stack{display:flex}.stack .av{margin-left:-8px;box-shadow:0 0 0 2px var(--bg)}.stack .av:first-child{margin-left:0}
+.ctitle{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 24px}
+.ctitle h1{font-weight:300;font-size:30px;letter-spacing:-.02em;margin:0}
+</style>
+<section class="view" data-view="crews" hidden>
+ <div id="crewHome">
+  <div class="blk"><h2>Your crews</h2><div id="crewList"></div></div>
+  <div class="blk"><h2>Create a crew</h2><form id="crewNew" class="addf"><input id="crewName" maxlength="30" placeholder="Crew name, e.g. Morning lifters" aria-label="Crew name"><button class="btn">Create</button></form></div>
+  <div class="blk"><h2>Join a crew</h2><form id="crewJoin" class="addf up"><input id="crewCode" maxlength="6" placeholder="Crew code" aria-label="Crew code" autocomplete="off"><button class="btn">Join</button></form></div>
+ </div>
+ <div id="crewDetail" hidden>
+  <button id="crewBack" class="link">← All crews</button>
+  <div class="ctitle"><h1 id="crewTitle"></h1><span class="sm mute" id="crewLive"></span></div>
+  <div class="code"><div><div class="sm mute">Crew code · share to invite</div><b id="crewCodeShow"></b></div><button id="crewCopy" class="btn ghost">Copy</button></div>
+  <div class="blk"><h2>Members</h2><ul class="list" id="crewMembers"></ul></div>
+  <div class="blk"><h2>Today</h2><div class="bars" id="crewToday"></div></div>
+  <div class="blk"><h2>This week</h2><div class="bars" id="crewWeek"></div></div>
+  <div class="blk"><button id="crewLeave" class="link"></button></div>
+ </div>
+</section>
+
+<style>
+#statBack{margin-bottom:8px}
+.whohd{display:flex;align-items:center;gap:14px;margin-bottom:28px}.whohd h1{font-weight:300;font-size:26px;letter-spacing:-.01em;margin:0}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tile{background:var(--soft);border-radius:16px;padding:16px}
+.tile .num{display:block;font-weight:300;font-size:clamp(22px,5vw,30px);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.2}
+.tile span{font-size:12px;color:var(--mute)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:end;height:160px}
 .wk{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:8px;font-size:12px}
 .wk .col{width:100%;max-width:28px;border-radius:4px;background:var(--ink2);min-height:2px;transition:height .8s}
 .wk.today .col{background:var(--acc)}.wk .v{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:11px}
-#weekSub{margin:-10px 0 22px;font-size:13px}
-#setForm{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,.8fr) minmax(0,.8fr) auto;gap:16px;align-items:end}
-#setForm button{font-size:14px;font-weight:500;min-height:44px}
-#setHint{margin:-10px 0 14px;font-size:13px}
-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
-td{padding:12px 0;border-bottom:1px solid var(--line)}td.r{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
-#sets td:first-child{color:var(--mute);width:2.2em}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:18px 10px}
+.bd{text-align:center;font-size:12px;line-height:1.3}
+.bd i{display:grid;place-items:center;width:54px;height:54px;margin:0 auto 8px;border-radius:50%;font-style:normal;font-weight:500;font-size:13px;letter-spacing:.02em}
+.bd.on i{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc)}
+.bd.off{color:var(--mute)}.bd.off i{box-shadow:inset 0 0 0 1px var(--line);color:var(--ink2)}
+#badgeCount{font-size:13px;color:var(--mute)}
+#progSel{min-height:36px;font-size:14px;max-width:60%}
+.fig{position:relative;height:200px;margin-top:14px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+@media(max-width:560px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="view" data-view="stats" hidden>
+ <button id="statBack" class="link" hidden>← Back to you</button>
+ <div class="whohd"><span id="statAv"></span><h1 id="statWho">You</h1></div>
+ <div class="tiles" id="tiles"></div>
+ <div class="blk"><h2 id="weekTitle">Last 7 days</h2><div class="week" id="week"></div></div>
+ <div class="blk"><div class="hd"><h2>Badges</h2><span id="badgeCount"></span></div><div class="badges" id="badges"></div></div>
+ <div id="mine">
+  <div class="blk"><h2>Personal records</h2><table><tbody id="prs"></tbody></table></div>
+  <div class="blk"><div class="hd"><h2>Progress</h2><select id="progSel" aria-label="Exercise"></select></div><div class="fig"><svg id="prog"></svg></div><p class="mute sm" id="progNote"></p></div>
+ </div>
+</section>
+
+<style>
 details{border-bottom:1px solid var(--line)}summary{cursor:pointer;display:flex;justify-content:space-between;gap:12px;padding:16px 0;list-style:none;font-size:14px}
 summary::-webkit-details-marker{display:none}summary .mute{font-variant-numeric:tabular-nums;white-space:nowrap}
 details table{margin:0 0 14px}details p{margin:0 0 16px}
-.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
-@media(max-width:1100px){.duo{grid-template-columns:minmax(0,1fr);gap:64px}}
-@media(max-width:520px){#setForm{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#setForm input:first-child,#setForm button{grid-column:1/-1}}
 </style>
-<section class="main">
- <div><div class="hd"><h2>Friends</h2><span class="sm mute" id="liveCount"></span></div>
-  <form id="addForm"><input id="codeIn" maxlength="6" placeholder="Add a friend by code" aria-label="Friend's code" autocomplete="off"><button>Add</button></form>
-  <ul class="list" id="friends"></ul>
-  <div id="backWrap" class="back" hidden><h2 style="margin:0">Added you</h2><ul class="list" id="back"></ul></div></div>
- <div class="duo">
-  <div><h2>Today</h2><div class="bars" id="board"></div></div>
-  <div><h2 id="weekTitle">Your last 7 days</h2><p class="mute" id="weekSub"></p><div class="week" id="week"></div></div>
- </div>
- <div><h2>This workout</h2><p class="mute" id="setHint"></p>
-  <form id="setForm"><input id="exIn" placeholder="Exercise" aria-label="Exercise" maxlength="40" list="exList"><input id="kgIn" type="number" step="0.5" min="0" placeholder="kg" aria-label="Weight in kg"><input id="repIn" type="number" min="1" placeholder="Reps" aria-label="Reps"><button>Add set</button></form>
-  <datalist id="exList"></datalist><table><tbody id="sets"></tbody></table></div>
- <div><h2>History</h2><div id="hist"></div></div>
-</section>
+<section class="view" data-view="history" hidden><h2>History</h2><div id="hist"></div></section>
 </main>
+
+<style>
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,12px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-size:14px;font-weight:500;transition:all .3s;pointer-events:none;z-index:30;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.tabs{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:2px;padding:6px;border-radius:999px;background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 0 0 1px var(--line),0 10px 30px rgba(0,0,0,.08);z-index:20}
+.tabs button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:64px;min-height:52px;border-radius:999px;color:var(--mute);font-size:11px;transition:color .2s,background .2s}
+.tabs button[aria-current=page]{color:var(--ink);background:var(--soft)}
+.tabs svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tabs .lv{position:absolute;top:8px;right:16px;width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 2px var(--bg)}
+#tabTimerLbl{font-variant-numeric:tabular-nums}
+@media(max-width:360px){.tabs button{width:58px}}
+</style>
+<div id="toast" role="status"></div>
+<nav class="tabs" aria-label="Sections">
+ <button data-tab="timer"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg><span id="tabTimerLbl">Timer</span></button>
+ <button data-tab="friends"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.3-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17.5 14.5c2.2.3 3.6 1.9 4 4.5"/></svg>Friends<i class="lv" id="lvFriends" hidden></i></button>
+ <button data-tab="crews"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></svg>Crews<i class="lv" id="lvCrews" hidden></i></button>
+ <button data-tab="stats"><svg viewBox="0 0 24 24"><path d="M5 20v-8M11 20V5M17 20v-5M3 20h18"/></svg>Stats</button>
+ <button data-tab="history"><svg viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 3.5v5h5M12 8v4.5l3 2"/></svg>History</button>
+</nav>
 </div>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, collection, onSnapshot, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, collection, onSnapshot, query, where, orderBy, limit, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBQx2QC1lTRMfk3n9WThzlqNhAk2y_92Qc",
@@ -159,106 +240,236 @@ const firebaseConfig = {
   messagingSenderId: "736743002741",
   appId: "1:736743002741:web:d26a865b6185ce1ef59e3c"
 };
-const app = initializeApp(firebaseConfig), auth = getAuth(app), fs = getFirestore(app);
+const app=initializeApp(firebaseConfig),auth=getAuth(app),fs=getFirestore(app);
 
-const $=s=>document.querySelector(s);
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ld=(t=Date.now())=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const addDays=(key,n)=>{const [y,m,d]=key.split('-').map(Number);return ld(new Date(y,m-1,d+n).getTime())};
 const mid=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()};
 const nextMid=t=>{const d=new Date(t);d.setHours(24,0,0,0);return d.getTime()};
 const clock=ms=>{const s=Math.max(0,Math.floor(ms/1000));return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(v=>String(v).padStart(2,'0')).join(':')};
 const dur=ms=>{const m=Math.floor(Math.max(0,ms)/60000);return m<60?m+'m':Math.floor(m/60)+'h '+String(m%60).padStart(2,'0')+'m'};
+const hrs=ms=>{const h=Math.max(0,ms)/3600e3;return h<10?(Math.round(h*10)/10)+'h':Math.round(h)+'h'};
 const ago=t=>{if(!t)return 'not yet';const m=Math.floor((Date.now()-t)/60000);return m<1?'just now':m<60?m+'m ago':m<1440?Math.floor(m/60)+'h ago':Math.floor(m/1440)+'d ago'};
+const fdate=t=>new Date(t).toLocaleDateString([], {day:'numeric',month:'short'});
+const genCode=()=>Array.from({length:6},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]).join('');
+const FLAME='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c1 3.5 5.5 6 5.5 11.2a5.5 5.5 0 0 1-11 0c0-2.6 1.3-4.3 2.7-5.3.2 1.9 1 3.1 2.6 3.6C11.2 8 11.8 5 12 2z"/></svg>';
 const TYPES=['Push','Pull','Legs','Upper','Lower','Full body','Cardio','Core'];
-const COLORS=['var(--acc)','var(--ink2)','var(--ink2)','var(--ink2)'];
-const STALE=4*3600e3;
-let uid=null,me=null,all={},sel=null,curSets=[],hist=[],curType='Push',unsubs=[];
+const LIB={Chest:['Bench press','Incline bench press','Dumbbell bench press','Incline dumbbell press','Chest fly','Cable crossover','Push-up','Dips'],
+ Back:['Deadlift','Pull-up','Chin-up','Lat pulldown','Barbell row','Dumbbell row','Seated cable row','T-bar row','Face pull'],
+ Legs:['Back squat','Front squat','Leg press','Romanian deadlift','Walking lunge','Bulgarian split squat','Leg extension','Leg curl','Hip thrust','Calf raise'],
+ Shoulders:['Overhead press','Dumbbell shoulder press','Arnold press','Lateral raise','Rear delt fly','Shrugs'],
+ Arms:['Barbell curl','Dumbbell curl','Hammer curl','Preacher curl','Tricep pushdown','Skull crusher','Overhead tricep extension','Close-grip bench press'],
+ Core:['Plank','Hanging leg raise','Cable crunch','Russian twist','Ab wheel rollout'],
+ Cardio:['Treadmill run','Cycling','Rowing machine','Stair climber','Jump rope']};
+const TYPE_CAT={Push:'Chest',Pull:'Back',Legs:'Legs',Upper:'Chest',Lower:'Legs','Full body':'All',Cardio:'Cardio',Core:'Core'};
+const STALE=4*3600e3,MIN_DAY=10*60000;
+const BADGES=[
+ ['1st','First workout','Finish a workout',p=>(p.count||0)>=1],
+ ['3d','3-day streak','Train 3 days in a row',p=>bestOf(p)>=3],
+ ['7d','7-day streak','Train 7 days in a row',p=>bestOf(p)>=7],
+ ['30d','30-day streak','Train 30 days in a row',p=>bestOf(p)>=30],
+ ['10','10 workouts','Finish 10 workouts',p=>(p.count||0)>=10],
+ ['50','50 workouts','Finish 50 workouts',p=>(p.count||0)>=50],
+ ['100','100 workouts','Finish 100 workouts',p=>(p.count||0)>=100],
+ ['10h','10 hours','Train 10 hours in total',p=>(p.totalMs||0)>=10*3600e3],
+ ['50h','50 hours','Train 50 hours in total',p=>(p.totalMs||0)>=50*3600e3],
+ ['AM','Early bird','Start before 7 AM',p=>!!(p.flags&&p.flags.early)],
+ ['PM','Night owl','Start after 9 PM',p=>!!(p.flags&&p.flags.night)],
+ ['PR','First PR','Beat a personal best',p=>(p.prCount||0)>=1],
+ ['PR10','PR machine','Set 10 personal records',p=>(p.prCount||0)>=10],
+ ['Crew','Crew member','Create or join a crew',p=>!!(p.flags&&p.flags.crew)]];
 
-const newMe=()=>({code:Array.from({length:6},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]).join(''),name:'',nick:'',friends:[],status:'idle',type:'Push',startedAt:null,sid:null,goal:60,days:{},last:null,updatedAt:Date.now()});
+let uid=null,me=null,all={},groups={},gsel=null,viewId=null,curSets=[],hist=[],stats={ex:{}},curType='Push',libCat=null,unsubs=[],tab='timer';
+const newMe=()=>({code:genCode(),name:'',nick:'',photo:'',friends:[],status:'idle',type:'Push',startedAt:null,sid:null,goal:60,days:{},last:null,count:0,totalMs:0,best:0,prCount:0,flags:{},updatedAt:Date.now()});
+const norm=v=>({...newMe(),...v,days:{...(v.days||{})},friends:Array.isArray(v.friends)?v.friends.slice():[],flags:{...(v.flags||{})}});
 const note=t=>{const n=$('#note');n.hidden=!t;n.textContent=t||''};
+let tt;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),3200)};
 const people=()=>{const o={...all};if(uid&&me)o[uid]=me;return o};
-const nameOf=id=>{const p=people()[id];const n=(p&&((typeof p.nick==='string'&&p.nick.trim())||(typeof p.name==='string'&&p.name.trim())))||'';return id===uid?(n||'You'):(n||'Athlete')};
-const isLive=p=>p&&p.status==='training'&&typeof p.startedAt==='number';
+const nameOf=id=>{const p=people()[id];const n=(p&&((typeof p.nick==='string'&&p.nick.trim())||(typeof p.name==='string'&&p.name.trim())))||'';return n||(id===uid?'You':'Athlete')};
+const isLive=p=>!!p&&p.status==='training'&&typeof p.startedAt==='number';
 const todayOf=(p,now=Date.now())=>{if(!p)return 0;let v=Number(p.days&&p.days[ld(now)])||0;if(isLive(p))v+=Math.max(0,now-Math.max(p.startedAt,mid(now)));return v};
-function credit(days,a,b){let t=a;while(t<b){const e=Math.min(b,nextMid(t));const k=ld(t);days[k]=(Number(days[k])||0)+(e-t);t=e}const keep=ld(Date.now()-14*864e5);for(const k in days)if(k<keep)delete days[k];return days}
+const dayVal=(p,k,now=Date.now())=>k===ld(now)?todayOf(p,now):Number(p&&p.days&&p.days[k])||0;
+const sumDays=(p,n,now=Date.now())=>{let s=0,k=ld(now);for(let i=0;i<n;i++){s+=dayVal(p,k,now);k=addDays(k,-1)}return s};
+const monthOf=(p,now=Date.now())=>{const pre=ld(now).slice(0,7);let s=todayOf(p,now);for(const k in (p&&p.days)||{})if(k.startsWith(pre)&&k!==ld(now))s+=Number(p.days[k])||0;return s};
+function streakOf(p,now=Date.now()){if(!p)return 0;let k=ld(now),c=0;if(dayVal(p,k,now)<MIN_DAY)k=addDays(k,-1);while(dayVal(p,k,now)>=MIN_DAY){c++;k=addDays(k,-1)}return c}
+function bestRun(days){const ks=Object.keys(days||{}).filter(k=>Number(days[k])>=MIN_DAY).sort();let b=0,r=0,prev=null;for(const k of ks){r=prev&&addDays(prev,1)===k?r+1:1;b=Math.max(b,r);prev=k}return b}
+const bestOf=p=>Math.max(Number(p&&p.best)||0,streakOf(p));
+function credit(days,a,b){let t=a;while(t<b){const e=Math.min(b,nextMid(t));const k=ld(t);days[k]=(Number(days[k])||0)+(e-t);t=e}const keep=ld(Date.now()-370*864e5);for(const k in days)if(k<keep)delete days[k];return days}
+function avatar(id,s){const p=people()[id]||{},nm=nameOf(id),ph=typeof p.photo==='string'&&p.photo.startsWith('https://')?p.photo:'';
+ const st=isLive(p)?(Date.now()-p.startedAt>STALE?' stale':' live'):'';
+ return `<span class="av${st}" style="--s:${s}px"><b>${esc((nm.trim()[0]||'?').toUpperCase())}</b>${ph?`<img src="${esc(ph)}" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()">`:''}</span>`}
+function statusOf(p){if(isLive(p)){const s=Date.now()-p.startedAt;return s>STALE?{cls:'stale',txt:'Timer running '+dur(s)+'. Forgot to stop?'}:{cls:'live',txt:(p.type||'Workout')+' · '+clock(s)}}
+ return {cls:'',txt:p&&p.last&&p.last.at?(p.last.type||'Workout')+' '+dur(p.last.ms)+' · '+ago(p.last.at):'Not trained yet'}}
 
-/* ---- saving: one write at a time ---- */
-let q=Promise.resolve(),sq=Promise.resolve();
-function onErr(e){const c=e&&e.code;if(c==='permission-denied')note('Saving was blocked by the database rules. Check the Firestore rules (step 3).');else if(c==='resource-exhausted')note('The free daily limit was reached. Saving works again tomorrow.');else note('Could not save just now. Check your connection.')}
-function save(){if(!uid)return;me.updatedAt=Date.now();const snap=JSON.parse(JSON.stringify(me));const id=uid;q=q.then(()=>setDoc(doc(fs,'profiles',id),snap)).catch(onErr)}
+/* ---------- saving: one write at a time per document ---------- */
+let q=Promise.resolve(),sq=Promise.resolve(),stq=Promise.resolve();
+function onErr(e){const c=e&&e.code;if(c==='permission-denied')note('Saving was blocked by the database rules. Make sure the latest Firestore rules are published.');else if(c==='resource-exhausted')note('The free daily limit was reached. Saving works again tomorrow.');else note('Could not save just now. Check your connection.')}
+function save(){if(!uid)return;me.updatedAt=Date.now();const snap=JSON.parse(JSON.stringify(me)),id=uid;q=q.then(()=>setDoc(doc(fs,'profiles',id),snap)).catch(onErr)}
 function saveSession(sid,obj){if(!uid||!sid)return;const id=uid;sq=sq.then(()=>setDoc(doc(fs,'users',id,'sessions',sid),obj)).catch(onErr)}
+function saveStats(){if(!uid)return;const snap=JSON.parse(JSON.stringify(stats)),id=uid;stq=stq.then(()=>setDoc(doc(fs,'users',id,'meta','stats'),snap)).catch(onErr)}
 
-/* ---- actions ---- */
-function start(){if(isLive(me))return;const now=Date.now();me.status='training';me.startedAt=now;me.type=curType;curSets=[];
- me.sid=doc(collection(fs,'users',uid,'sessions')).id;saveSession(me.sid,{start:now,type:curType,sets:[]});save();render()}
-function stop(end=Date.now()){if(!isLive(me))return;const a=me.startedAt;end=Math.max(a,end);me.days=credit({...(me.days||{})},a,end);
- saveSession(me.sid,{start:a,end,ms:end-a,type:me.type,sets:curSets.slice()});me.last={type:me.type,ms:end-a,at:end};me.status='idle';me.startedAt=null;me.sid=null;curSets=[];save();render()}
+/* ---------- workout ---------- */
+function start(){if(isLive(me))return;const now=Date.now();me.status='training';me.startedAt=now;me.type=curType;curSets=[];libCat=TYPE_CAT[curType]||'All';
+ me.sid=doc(collection(fs,'users',uid,'sessions')).id;saveSession(me.sid,{start:now,type:curType,sets:[]});save();render();renderLib()}
+function stop(end=Date.now()){if(!isLive(me))return;const a=me.startedAt;end=Math.max(a,end);const ms=end-a;
+ me.days=credit({...me.days},a,end);saveSession(me.sid,{start:a,end,ms,type:me.type,sets:curSets.slice()});me.last={type:me.type,ms,at:end};
+ if(ms>=60000){me.count=(me.count||0)+1;me.totalMs=(me.totalMs||0)+ms;const h=new Date(a).getHours();me.flags={...me.flags};if(h<7)me.flags.early=true;if(h>=21)me.flags.night=true}
+ me.status='idle';me.startedAt=null;me.sid=null;me.best=Math.max(me.best||0,bestRun(me.days));curSets=[];save();render();
+ if(ms>=60000)toast('Workout saved · '+dur(ms)+(streakOf(me)>1?' · '+streakOf(me)+'-day streak':''))}
+function logStat(ex,kg,reps){const key=ex.toLowerCase();let e=stats.ex[key];let pr=false;
+ if(!e){e=stats.ex[key]={name:ex,bk:kg,br:reps,bat:Date.now(),pts:[]}}
+ else if(kg>e.bk||(kg===e.bk&&reps>e.br)){pr=true;e.bk=kg;e.br=reps;e.bat=Date.now()}
+ const d=ld(),e1=Math.round(kg*(1+reps/30)*10)/10,last=e.pts[e.pts.length-1];
+ if(last&&last.d===d){last.kg=Math.max(last.kg,kg);last.e=Math.max(last.e,e1)}else e.pts.push({d,kg,e:e1});
+ if(e.pts.length>60)e.pts.shift();saveStats();
+ if(pr){me.prCount=(me.prCount||0)+1;save();toast('New PR · '+ex+' '+kg+' kg × '+reps)}return pr}
+
+/* ---------- events ---------- */
 $('#go').onclick=()=>isLive(me)?stop():start();
 $('#staleKeep').onclick=()=>{const m=Math.max(1,Math.min(600,Number($('#staleMin').value)||60));stop(me.startedAt+m*60000)};
 $('#staleAll').onclick=()=>stop();
-$('#types').onclick=e=>{const b=e.target.closest('button');if(!b)return;curType=b.dataset.t;if(isLive(me)){me.type=curType;save()}renderMe()};
-$('#goalSel').onchange=e=>{me.goal=Number(e.target.value)||60;save();renderMe()};
+$('#types').onclick=e=>{const b=e.target.closest('button');if(!b)return;curType=b.dataset.t;if(isLive(me)){me.type=curType;save()}libCat=TYPE_CAT[curType]||'All';renderTimer();renderLib()};
+$('#goalSel').onchange=e=>{me.goal=Number(e.target.value)||60;save();renderTimer()};
 $('#editNick').onclick=()=>{const f=$('#nickForm');f.hidden=!f.hidden;$('#nickIn').value=me.nick||'';if(!f.hidden)$('#nickIn').focus()};
 $('#nickForm').onsubmit=e=>{e.preventDefault();me.nick=$('#nickIn').value.trim().slice(0,24);$('#nickForm').hidden=true;save();render()};
-$('#copyCode').onclick=async()=>{try{await navigator.clipboard.writeText(me.code);$('#copyCode').textContent='Copied'}catch(e){$('#copyCode').textContent='Select & copy'}setTimeout(()=>$('#copyCode').textContent='Copy',1600)};
+async function copy(txt,btn){try{await navigator.clipboard.writeText(txt);btn.textContent='Copied'}catch(e){btn.textContent='Copy failed'}setTimeout(()=>btn.textContent='Copy',1600)}
+$('#copyCode').onclick=e=>copy(me.code,e.currentTarget);
+$('#crewCopy').onclick=e=>{const g=groups[gsel];if(g)copy(g.code,e.currentTarget)};
 $('#addForm').onsubmit=e=>{e.preventDefault();const c=$('#codeIn').value.trim().toUpperCase();if(!c)return;
  if(c===me.code){note('That is your own code. Send it to a friend instead.');return}
  const id=Object.keys(all).find(k=>all[k]&&all[k].code===c);if(!id){note('No one with code '+c+' yet. They need to sign in once first.');return}
  addFriend(id);$('#codeIn').value='';note('')};
-function addFriend(id){const f=Array.isArray(me.friends)?me.friends:[];if(!f.includes(id)){me.friends=[...f,id];save();render()}}
-$('#friends').onclick=e=>{const x=e.target.closest('[data-rm]');if(x){e.stopPropagation();me.friends=(me.friends||[]).filter(i=>i!==x.dataset.rm);if(sel===x.dataset.rm)sel=null;save();render();return}
- const r=e.target.closest('[data-id]');if(r){sel=sel===r.dataset.id?null:r.dataset.id;renderFriends();renderWeek()}};
-$('#back').onclick=e=>{const b=e.target.closest('[data-add]');if(b)addFriend(b.dataset.add)};
-$('#setForm').onsubmit=e=>{e.preventDefault();if(!isLive(me)){$('#setHint').textContent='Start a workout first, then log your sets.';return}
- const ex=$('#exIn').value.trim().slice(0,40),kg=Number($('#kgIn').value)||0,reps=Math.round(Number($('#repIn').value)||0);if(!ex||reps<1)return;
- curSets.push({ex,kg,reps,at:Date.now()});saveSession(me.sid,{start:me.startedAt,type:me.type,sets:curSets.slice()});$('#repIn').value='';$('#repIn').focus();renderSets()};
+function addFriend(id){const f=Array.isArray(me.friends)?me.friends:[];if(!f.includes(id)){me.friends=[...f,id];save();render();toast(nameOf(id)+' added')}}
+$('#app').addEventListener('click',e=>{
+ const rm=e.target.closest('[data-rm]');if(rm){me.friends=(me.friends||[]).filter(i=>i!==rm.dataset.rm);save();render();return}
+ const ad=e.target.closest('[data-add]');if(ad){addFriend(ad.dataset.add);return}
+ const cr=e.target.closest('[data-crew]');if(cr){gsel=cr.dataset.crew;renderCrews();scrollTo(0,0);return}
+ const r=e.target.closest('.row[data-id]');if(r){viewId=r.dataset.id===uid?null:r.dataset.id;show('stats');scrollTo(0,0)}});
+$('#app').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.row[data-id]'))e.target.click()});
+$('#statBack').onclick=()=>{viewId=null;renderStats()};
+$$('.tabs button').forEach(b=>b.onclick=()=>{if(b.dataset.tab==='stats'&&tab==='stats')viewId=null;show(b.dataset.tab);scrollTo(0,0)});
+function show(t){tab=t;$$('.view').forEach(v=>v.hidden=v.dataset.view!==t);$$('.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===t?'page':'false'));
+ try{localStorage.setItem('gl-tab',t)}catch(e){}if(t==='stats')renderStats();if(t==='crews')renderCrews();if(t==='friends')renderFriends()}
 
-/* ---- render ---- */
-function renderMe(){const now=Date.now(),live=isLive(me),goal=(me.goal||60)*60000,t=todayOf(me,now);
- $('#myName').textContent=nameOf(uid);$('#myCode').textContent=me.code;
+/* exercise picker */
+$('#exIn').addEventListener('input',()=>{renderLib();renderExInfo()});
+$('#libCats').onclick=e=>{const b=e.target.closest('button');if(!b)return;libCat=b.dataset.c;renderLib()};
+$('#libList').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#exIn').value=b.dataset.ex;renderLib();renderExInfo();
+ const s=stats.ex[b.dataset.ex.toLowerCase()];if(s&&!$('#kgIn').value)$('#kgIn').value=s.bk||'';$('#kgIn').focus()};
+$('#setForm').onsubmit=e=>{e.preventDefault();if(!isLive(me))return;
+ const ex=$('#exIn').value.trim().slice(0,40),kg=Math.max(0,Number($('#kgIn').value)||0),reps=Math.round(Number($('#repIn').value)||0);
+ if(!ex){$('#exIn').focus();return}if(reps<1){$('#repIn').focus();return}
+ const pr=logStat(ex,kg,reps);curSets.push({ex,kg,reps,pr,at:Date.now()});saveSession(me.sid,{start:me.startedAt,type:me.type,sets:curSets.slice()});
+ $('#repIn').value='';$('#repIn').focus();renderSets();renderExInfo()};
+
+/* crews */
+$('#crewNew').onsubmit=async e=>{e.preventDefault();const name=$('#crewName').value.trim().slice(0,30);if(!name)return;
+ try{const ref=doc(collection(fs,'groups'));await setDoc(ref,{name,code:genCode(),owner:uid,members:[uid],createdAt:Date.now()});
+  $('#crewName').value='';gsel=ref.id;crewFlag();toast('Crew created');renderCrews()}catch(err){onErr(err)}};
+$('#crewJoin').onsubmit=async e=>{e.preventDefault();const c=$('#crewCode').value.trim().toUpperCase();if(!c)return;
+ try{const s=await getDocs(query(collection(fs,'groups'),where('code','==',c),limit(1)));
+  if(s.empty){note('No crew with code '+c+'.');return}const d=s.docs[0],g=d.data();
+  if(!(Array.isArray(g.members)&&g.members.includes(uid))){if((g.members||[]).length>=50){note('That crew is full (50 members).');return}await updateDoc(d.ref,{members:arrayUnion(uid)})}
+  $('#crewCode').value='';note('');gsel=d.id;crewFlag();toast('Joined '+(g.name||'crew'));renderCrews()}catch(err){onErr(err)}};
+$('#crewBack').onclick=()=>{gsel=null;renderCrews()};
+$('#crewLeave').onclick=async()=>{const g=groups[gsel];if(!g)return;const b=$('#crewLeave');
+ if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent=g.owner===uid?'Tap again to delete this crew for everyone':'Tap again to leave';setTimeout(()=>{b.dataset.sure='';renderCrews()},4000);return}
+ try{const ref=doc(fs,'groups',gsel);if(g.owner===uid)await deleteDoc(ref);else await updateDoc(ref,{members:arrayRemove(uid)});gsel=null;renderCrews()}catch(err){onErr(err)}};
+function crewFlag(){if(!(me.flags&&me.flags.crew)){me.flags={...me.flags,crew:true};save()}}
+
+/* ---------- render ---------- */
+const rowHTML=(i,rm,now=Date.now())=>{const p=people()[i]||{},s=statusOf(p),sk=streakOf(p,now);
+ return `<li class="row" data-id="${esc(i)}" tabindex="0">${avatar(i,40)}<div><div class="n">${esc(nameOf(i))}${i===uid?' <span class="mute" style="font-weight:400">(you)</span>':''}${sk?` <span class="sk">${FLAME}${sk}</span>`:''}</div><div class="s ${s.cls}" data-live="${esc(i)}">${esc(s.txt)}</div></div><div class="t"><span class="num" data-today="${esc(i)}">${esc(dur(todayOf(p,now)))}</span>${rm?`<button class="x" data-rm="${esc(i)}" aria-label="Remove ${esc(nameOf(i))}">✕</button>`:''}</div></li>`};
+const barsHTML=list=>{const max=Math.max(1,...list.map(x=>x[1]));return list.map(([i,v],k)=>`<div class="bar"><span class="nm">${k+1}. ${esc(nameOf(i))}${i===uid?' <span class="mute">(you)</span>':''}</span><span class="tr"><span class="fl" style="width:${(v/max*100).toFixed(1)}%;background:${k===0&&v>0?'var(--acc)':'var(--ink2)'}"></span></span><span class="v">${esc(dur(v))}</span></div>`).join('')};
+function renderHeader(){$('#myAv').innerHTML=avatar(uid,28);$('#myName').textContent=nameOf(uid)}
+function renderTimer(){const now=Date.now(),live=isLive(me),goal=(me.goal||60)*60000,t=todayOf(me,now),sk=streakOf(me,now);
  $('#clock').textContent=clock(live?now-me.startedAt:0);$('#todayMe').textContent=dur(t);
  $('#phase').textContent=live?(me.type||'Workout')+' · live':'Ready';
- const p=Math.min(1,t/goal);const arc=$('#arc');arc.style.strokeDashoffset=String(502.65*(1-p));arc.style.stroke='var(--acc)';
- $('#go').textContent=live?'STOP WORKOUT':'START WORKOUT';$('#go').classList.toggle('on',live);
- $('#headline').textContent=live?'You are live.':p>=1?'Goal smashed.':t>0?'Back for more?':"Let's lift.";
+ $('#arc').style.strokeDashoffset=String(502.65*(1-Math.min(1,t/goal)));
+ $('#go').textContent=live?'Finish workout':'Start workout';$('#go').classList.toggle('on',live);
+ $('#headline').textContent=live?'You are live.':t>=goal?'Goal smashed.':t>0?'Back for more?':"Let's lift.";
  $('#sub').textContent=live?'Started '+new Date(me.startedAt).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+'. Friends can see your timer.':'Pick a workout and hit start. Friends see you go live.';
- $('#goalSel').value=String(me.goal||60);$('#goalTxt').textContent=p>=1?'Done for today':dur(goal-t)+' to go';
+ $('#streakMini').innerHTML=sk?`<span class="sk">${FLAME}${sk}-day streak</span>`+(dayVal(me,ld(now),now)<MIN_DAY?' · train 10 min today to keep it':''):'Train 10 min a day to start a streak';
+ $('#goalSel').value=String(me.goal||60);$('#goalTxt').textContent=t>=goal?'Done for today':dur(goal-t)+' to go';
  if(live)curType=me.type||curType;
- $('#types').innerHTML=TYPES.map(x=>`<button type="button" data-t="${esc(x)}" aria-pressed="${x===curType}">${esc(x)}</button>`).join('');
+ const types=TYPES.map(x=>`<button type="button" data-t="${esc(x)}" aria-pressed="${x===curType}">${esc(x)}</button>`).join('');if($('#types').innerHTML!==types)$('#types').innerHTML=types;
  const st=live&&now-me.startedAt>STALE;$('#stale').hidden=!st;if(st)$('#staleFor').textContent=dur(now-me.startedAt);
- $('#setHint').textContent=live?'Logging into your '+(me.type||'')+' workout.':'Start a workout to log sets.'}
-function statusOf(p){if(isLive(p)){const s=Date.now()-p.startedAt;return s>STALE?{cls:'stale',txt:'Timer running '+dur(s)+'. Forgot to stop?'}:{cls:'live',txt:(p.type||'Workout')+' · '+clock(s)}}
- return {cls:'',txt:p.last&&p.last.at?'Last: '+(p.last.type||'workout')+' '+dur(p.last.ms)+', '+ago(p.last.at):'Not trained yet'}}
+ $('#setForm').hidden=!live;$('#setHint').textContent=live?'':'Start a workout to log sets.';$('#setHint').hidden=live;
+ $('#tabTimerLbl').textContent=live?clock(now-me.startedAt).replace(/^00:/,''):'Timer'}
+function allExercises(){const set=new Map();Object.values(LIB).flat().forEach(x=>set.set(x.toLowerCase(),x));Object.values(stats.ex).forEach(e=>{if(e&&e.name&&!set.has(e.name.toLowerCase()))set.set(e.name.toLowerCase(),e.name)});return set}
+function renderLib(){const cats=['All',...Object.keys(LIB)];const mine=Object.values(stats.ex).filter(e=>e&&e.name&&!Object.values(LIB).flat().some(x=>x.toLowerCase()===e.name.toLowerCase()));if(mine.length)cats.push('Mine');
+ if(!cats.includes(libCat))libCat='All';
+ $('#libCats').innerHTML=cats.map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===libCat}">${esc(c)}</button>`).join('');
+ const qy=$('#exIn').value.trim().toLowerCase();let list=qy?[...allExercises().values()]:libCat==='All'?Object.values(LIB).flat():libCat==='Mine'?mine.map(e=>e.name):LIB[libCat]||[];
+ if(qy)list=list.filter(x=>x.toLowerCase().includes(qy));
+ const cur=$('#exIn').value.trim().toLowerCase();
+ $('#libList').innerHTML=list.length?list.map(x=>`<button type="button" data-ex="${esc(x)}" aria-pressed="${x.toLowerCase()===cur}">${esc(x)}</button>`).join(''):`<span class="sm mute" style="padding:8px 0">New exercise. It will be saved to “Mine”.</span>`}
+function renderExInfo(){const s=stats.ex[$('#exIn').value.trim().toLowerCase()];
+ $('#exInfo').textContent=s?'Best '+s.bk+' kg × '+s.br+' · '+fdate(s.bat)+(s.pts.length?' · last trained '+fdate(new Date(s.pts[s.pts.length-1].d+'T12:00').getTime()):''):''}
+function renderSets(){$('#sets').innerHTML=curSets.length?curSets.map((s,k)=>`<tr><td>${k+1}</td><td>${esc(s.ex)}${s.pr?'<span class="pr">PR</span>':''}</td><td class="r">${esc(s.kg)} kg</td><td class="r">× ${esc(s.reps)}</td></tr>`).join(''):(isLive(me)?'<tr><td colspan="4" class="mute sm">No sets yet. Pick an exercise above.</td></tr>':'')}
 function friendIds(){return (Array.isArray(me.friends)?me.friends:[]).filter(i=>all[i]&&i!==uid)}
 function renderFriends(){const now=Date.now(),ids=friendIds().sort((a,b)=>(isLive(all[b])-isLive(all[a]))||todayOf(all[b],now)-todayOf(all[a],now));
- $('#liveCount').textContent=ids.filter(i=>isLive(all[i])).length+' of '+ids.length+' training now';
- $('#friends').innerHTML=ids.length?ids.map(i=>{const p=all[i],s=statusOf(p);
-  return `<li class="row" data-id="${esc(i)}" aria-current="${sel===i}" tabindex="0"><span class="dot ${s.cls}"></span><div><div class="n">${esc(nameOf(i))}</div><div class="s ${s.cls}" data-live="${esc(i)}">${esc(s.txt)}</div></div><div class="t"><span class="num" data-today="${esc(i)}">${esc(dur(todayOf(p,now)))}</span><button class="x" data-rm="${esc(i)}" aria-label="Remove ${esc(nameOf(i))}">✕</button><div class="sm mute">today</div></div></li>`}).join('')
-  :'<li class="mute sm">No friends yet. Send them your code <b>'+esc(me.code)+'</b>, or type theirs above.</li>';
- const back=Object.keys(all).filter(i=>i!==uid&&Array.isArray(all[i].friends)&&all[i].friends.includes(uid)&&!friendIds().includes(i));
- $('#backWrap').hidden=!back.length;$('#back').innerHTML=back.map(i=>`<li class="row" style="cursor:default"><span class="dot ${isLive(all[i])?'live':''}"></span><div class="n">${esc(nameOf(i))}</div><button class="x" data-add="${esc(i)}">Add back</button></li>`).join('')}
-function renderBoard(){const now=Date.now(),ids=[uid,...friendIds()].map(i=>[i,todayOf(i===uid?me:all[i],now)]).sort((a,b)=>b[1]-a[1]);
- const max=Math.max(1,...ids.map(x=>x[1]));
- $('#board').innerHTML=ids.map(([i,v],k)=>`<div class="bar"><span class="nm">${k+1}. ${esc(i===uid?(nameOf(uid)==='You'?'You':nameOf(uid)+' (you)'):nameOf(i))}</span><span class="tr"><span class="fl" style="display:block;width:${(v/max*100).toFixed(1)}%;background:${COLORS[k%4]}"></span></span><span class="v">${esc(dur(v))}</span></div>`).join('')}
-function renderWeek(){const id=sel&&all[sel]?sel:uid,p=id===uid?me:all[id],now=Date.now();
- $('#weekTitle').textContent=id===uid?'Your last 7 days':nameOf(id)+"'s last 7 days";$('#weekSub').textContent=id===uid?'Tap a friend to see their week.':'Tap them again to go back to yours.';
- const d=[];for(let k=6;k>=0;k--){const t=now-k*864e5,key=ld(t);d.push({lab:new Date(t).toLocaleDateString([], {weekday:'short'}),v:k?Number(p&&p.days&&p.days[key])||0:todayOf(p,now),today:!k})}
+ $('#myCode').textContent=me.code;const lc=ids.filter(i=>isLive(all[i])).length;
+ $('#liveCount').textContent=ids.length?lc+' of '+ids.length+' training now':'';$('#lvFriends').hidden=!lc;
+ $('#friends').innerHTML=ids.length?ids.map(i=>rowHTML(i,true,now)).join(''):'<li class="empty">No friends yet. Share your code above, or type theirs.</li>';
+ const back=Object.keys(all).filter(i=>Array.isArray(all[i].friends)&&all[i].friends.includes(uid)&&!ids.includes(i));
+ $('#backWrap').hidden=!back.length;$('#back').innerHTML=back.map(i=>`<li class="row" data-id="${esc(i)}" tabindex="0">${avatar(i,40)}<div class="n">${esc(nameOf(i))}</div><button class="add" data-add="${esc(i)}">Add back</button></li>`).join('');
+ $('#board').innerHTML=barsHTML([uid,...ids].map(i=>[i,todayOf(people()[i],now)]).sort((a,b)=>b[1]-a[1]))}
+const memIds=g=>(Array.isArray(g.members)?g.members:[]).filter(i=>i===uid||all[i]);
+function renderCrews(){const now=Date.now(),ids=Object.keys(groups).sort((a,b)=>(groups[b].createdAt||0)-(groups[a].createdAt||0));
+ const anyLive=ids.some(id=>memIds(groups[id]).some(i=>i!==uid&&isLive(all[i])));$('#lvCrews').hidden=!anyLive;
+ const g=gsel&&groups[gsel];$('#crewHome').hidden=!!g;$('#crewDetail').hidden=!g;
+ if(!g){$('#crewList').innerHTML=ids.length?ids.map(id=>{const x=groups[id],m=memIds(x),lv=m.filter(i=>isLive(people()[i])).length;
+   return `<button class="crew" data-crew="${esc(id)}"><div><div class="n">${esc(x.name||'Crew')}</div><div class="s">${m.length} member${m.length===1?'':'s'}${lv?` · <span style="color:var(--acc)">${lv} training now</span>`:''}</div></div><span class="stack">${m.slice(0,4).map(i=>avatar(i,30)).join('')}</span></button>`}).join(''):'<p class="empty">No crews yet. Create one for your gym group, or join with a code.</p>';return}
+ const m=memIds(g).sort((a,b)=>(isLive(people()[b])-isLive(people()[a]))||todayOf(people()[b],now)-todayOf(people()[a],now));
+ $('#crewTitle').textContent=g.name||'Crew';$('#crewCodeShow').textContent=g.code||'';
+ const lv=m.filter(i=>isLive(people()[i])).length;$('#crewLive').textContent=m.length+' members · '+lv+' training now';
+ $('#crewMembers').innerHTML=m.map(i=>rowHTML(i,false,now)).join('');
+ $('#crewToday').innerHTML=barsHTML(m.map(i=>[i,todayOf(people()[i],now)]).sort((a,b)=>b[1]-a[1]));
+ $('#crewWeek').innerHTML=barsHTML(m.map(i=>[i,sumDays(people()[i],7,now)]).sort((a,b)=>b[1]-a[1]));
+ const b=$('#crewLeave');if(b.dataset.sure!=='1')b.textContent=g.owner===uid?'Delete crew':'Leave crew'}
+function renderStats(){const id=viewId&&all[viewId]?viewId:uid,p=people()[id],now=Date.now(),mine=id===uid;
+ $('#statBack').hidden=mine;$('#statAv').innerHTML=avatar(id,44);$('#statWho').textContent=mine?'Your stats':nameOf(id);
+ $('#tiles').innerHTML=[[streakOf(p,now)+'d','Current streak'],[bestOf(p)+'d','Best streak'],[hrs(sumDays(p,7,now)),'Last 7 days'],[hrs(monthOf(p,now)),'This month']].map(([v,l])=>`<div class="tile"><span class="num">${esc(v)}</span><span>${esc(l)}</span></div>`).join('');
+ const d=[];let k=addDays(ld(now),-6);for(let i=0;i<7;i++){const [y,mo,da]=k.split('-').map(Number);d.push({lab:new Date(y,mo-1,da).toLocaleDateString([], {weekday:'short'}),v:dayVal(p,k,now),today:i===6});k=addDays(k,1)}
  const max=Math.max(30*60000,...d.map(x=>x.v));
- $('#week').innerHTML=d.map(x=>`<div class="wk${x.today?' today':''}"><span class="v">${x.v?esc(dur(x.v)):''}</span><span class="col" style="height:${(x.v/max*78).toFixed(1)}%"></span><span class="mute">${esc(x.lab)}</span></div>`).join('')}
-function renderSets(){$('#sets').innerHTML=curSets.length?curSets.map((s,k)=>`<tr><td>${k+1}</td><td>${esc(s.ex)}</td><td class="r">${esc(s.kg)}</td><td class="r">${esc(s.reps)}</td></tr>`).join(''):'<tr><td colspan="4" class="mute sm">No sets yet.</td></tr>';
- const ex=[...new Set([...curSets,...hist.flatMap(h=>Array.isArray(h.sets)?h.sets:[])].map(s=>s&&s.ex).filter(Boolean))].slice(0,30);
- $('#exList').innerHTML=ex.map(x=>`<option value="${esc(x)}">`).join('')}
+ $('#week').innerHTML=d.map(x=>`<div class="wk${x.today?' today':''}"><span class="v">${x.v?esc(dur(x.v)):''}</span><span class="col" style="height:${(x.v/max*76).toFixed(1)}%"></span><span class="mute">${esc(x.lab)}</span></div>`).join('');
+ const got=BADGES.filter(b=>b[3](p)).length;$('#badgeCount').textContent=got+' of '+BADGES.length;
+ $('#badges').innerHTML=BADGES.map(([g,n,h,f])=>{const on=f(p);return `<div class="bd ${on?'on':'off'}" title="${esc(h)}"><i>${esc(g)}</i>${esc(n)}${on?'':`<div class="mute" style="font-size:11px">${esc(h)}</div>`}</div>`}).join('');
+ $('#mine').hidden=!mine;if(mine)renderPRs()}
+function renderPRs(){const ex=Object.values(stats.ex).filter(e=>e&&e.name).sort((a,b)=>(b.bat||0)-(a.bat||0));
+ $('#prs').innerHTML=ex.length?ex.map(e=>`<tr><td>${esc(e.name)}</td><td class="r">${esc(e.bk)} kg × ${esc(e.br)}</td><td class="r">${esc(fdate(e.bat))}</td></tr>`).join(''):'<tr><td class="mute sm">Log sets during a workout and your bests show up here.</td></tr>';
+ const sel=$('#progSel'),cur=sel.value,opts=ex.slice().sort((a,b)=>b.pts.length-a.pts.length);
+ sel.innerHTML=opts.map(e=>`<option value="${esc(e.name.toLowerCase())}">${esc(e.name)}</option>`).join('');sel.hidden=!opts.length;
+ if(opts.some(e=>e.name.toLowerCase()===cur))sel.value=cur;drawProg()}
+$('#progSel').onchange=drawProg;
+function drawProg(){const svg=$('#prog'),e=stats.ex[$('#progSel').value],W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+ const pts=e?e.pts:[];if(pts.length<2){svg.innerHTML='';$('#progNote').textContent=e?'Log '+e.name+' on two or more days to see a trend.':'No exercises logged yet.';return}
+ $('#progNote').textContent='Heaviest set per day, last '+pts.length+' sessions.';
+ const vs=pts.map(p=>p.kg),lo=Math.min(...vs),hi=Math.max(...vs),pad=(hi-lo)*.15||5,y0=lo-pad,y1=hi+pad,L=40,R=12,T=14,B=26;
+ const X=i=>L+i*(W-L-R)/(pts.length-1),Y=v=>T+(1-(v-y0)/(y1-y0))*(H-T-B);
+ const path=pts.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(p.kg).toFixed(1)).join(' ');
+ const dl=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString([], {day:'numeric',month:'short'})};
+ svg.innerHTML=`<line x1="${L}" x2="${W-R}" y1="${Y(hi)}" y2="${Y(hi)}" stroke="var(--line)"/><line x1="${L}" x2="${W-R}" y1="${Y(lo)}" y2="${Y(lo)}" stroke="var(--line)"/>
+ <text x="${L-8}" y="${Y(hi)+4}" text-anchor="end" font-size="11" fill="var(--mute)">${esc(hi)}</text><text x="${L-8}" y="${Y(lo)+4}" text-anchor="end" font-size="11" fill="var(--mute)">${esc(lo)}</text>
+ <path d="${path}" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+ ${pts.length<=24?pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.kg)}" r="3" fill="var(--bg)" stroke="var(--acc)" stroke-width="1.5"/>`).join(''):''}
+ <text x="${L}" y="${H-6}" font-size="11" fill="var(--mute)">${esc(dl(pts[0].d))}</text><text x="${W-R}" y="${H-6}" text-anchor="end" font-size="11" fill="var(--mute)">${esc(dl(pts[pts.length-1].d))}</text>`}
+const progRO=new ResizeObserver(()=>drawProg());progRO.observe($('#prog'));
 function renderHist(){const h=hist.filter(x=>x&&x.end);$('#hist').innerHTML=h.length?h.map(x=>{const sets=Array.isArray(x.sets)?x.sets:[];const vol=sets.reduce((a,s)=>a+(Number(s.kg)||0)*(Number(s.reps)||0),0);
-  return `<details><summary><span>${esc(new Date(x.start).toLocaleDateString([], {weekday:'short',day:'numeric',month:'short'}))} · ${esc(x.type||'Workout')}</span><span class="mute">${esc(dur(x.ms))} · ${sets.length} set${sets.length===1?'':'s'}</span></summary>${sets.length?`<table><tbody>${sets.map(s=>`<tr><td>${esc(s.ex)}</td><td class="r">${esc(s.kg)} kg</td><td class="r">× ${esc(s.reps)}</td></tr>`).join('')}</tbody></table><p class="sm mute" style="margin:8px 0 0">Volume ${esc(Math.round(vol).toLocaleString())} kg</p>`:'<p class="sm mute">No sets logged.</p>'}</details>`}).join(''):'<p class="mute sm">Finished workouts show up here.</p>';renderSets()}
-function render(){if(!me||!uid)return;renderMe();renderFriends();renderBoard();renderWeek();renderSets()}
+  return `<details><summary><span>${esc(new Date(x.start).toLocaleDateString([], {weekday:'short',day:'numeric',month:'short'}))} · ${esc(x.type||'Workout')}</span><span class="mute">${esc(dur(x.ms))} · ${sets.length} set${sets.length===1?'':'s'}</span></summary>${sets.length?`<table><tbody>${sets.map(s=>`<tr><td>${esc(s.ex)}${s.pr?'<span class="pr">PR</span>':''}</td><td class="r">${esc(s.kg)} kg</td><td class="r">× ${esc(s.reps)}</td></tr>`).join('')}</tbody></table><p class="sm mute">Volume ${esc(Math.round(vol).toLocaleString())} kg</p>`:'<p class="sm mute">No sets logged.</p>'}</details>`}).join(''):'<p class="empty">Finished workouts show up here.</p>'}
+function render(){if(!me||!uid)return;renderHeader();renderTimer();renderSets();renderFriends();renderCrews();if(tab==='stats')renderStats()}
 
-/* ---- live tick: display only, no writes ---- */
-let n=0;setInterval(()=>{if(!me||!uid)return;renderMe();const now=Date.now();
- document.querySelectorAll('[data-live]').forEach(el=>{const p=all[el.dataset.live];if(p)el.textContent=statusOf(p).txt});
- document.querySelectorAll('[data-today]').forEach(el=>{const p=all[el.dataset.today];if(p)el.textContent=dur(todayOf(p,now))});
- if(++n%15===0){renderBoard();renderWeek();renderFriends()}},1000);
+/* ---------- live tick: display only, no writes ---------- */
+let n=0;setInterval(()=>{if(!me||!uid)return;renderTimer();const now=Date.now(),pp=people();
+ $$('[data-live]').forEach(el=>{const p=pp[el.dataset.live];if(p)el.textContent=statusOf(p).txt});
+ $$('[data-today]').forEach(el=>{const p=pp[el.dataset.today];if(p)el.textContent=dur(todayOf(p,now))});
+ if(++n%15===0)render()},1000);
 
-/* ---- sign in ---- */
+/* ---------- sign in ---------- */
 $('#signin').onclick=async()=>{$('#gateErr').textContent='';const p=new GoogleAuthProvider();
  try{await signInWithPopup(auth,p)}catch(e){const c=e&&e.code||'';
   if(c==='auth/popup-blocked'||c==='auth/operation-not-supported-in-this-environment'){try{await signInWithRedirect(auth,p)}catch(e2){$('#gateErr').textContent='Sign-in failed ('+(e2.code||'error')+').'}}
@@ -267,18 +478,23 @@ $('#signin').onclick=async()=>{$('#gateErr').textContent='';const p=new GoogleAu
   else if(c!=='auth/popup-closed-by-user'&&c!=='auth/cancelled-popup-request')$('#gateErr').textContent='Sign-in failed ('+(c||'error')+').'}};
 $('#signout').onclick=()=>signOut(auth);
 
-onAuthStateChanged(auth,async u=>{unsubs.forEach(f=>f());unsubs=[];all={};hist=[];curSets=[];sel=null;note('');
+onAuthStateChanged(auth,async u=>{unsubs.forEach(f=>f());unsubs=[];all={};groups={};hist=[];curSets=[];stats={ex:{}};gsel=null;viewId=null;note('');
  if(!u){uid=null;me=null;$('#gate').hidden=false;$('#app').hidden=true;return}
  uid=u.uid;$('#gate').hidden=true;$('#app').hidden=false;
+ let t='timer';try{t=localStorage.getItem('gl-tab')||'timer'}catch(e){}show(['timer','friends','crews','stats','history'].includes(t)?t:'timer');
  let isNew=false;
- try{const s=await getDoc(doc(fs,'profiles',uid));if(s.exists()){const v=s.data();me={...newMe(),...v,days:{...(v.days||{})},friends:Array.isArray(v.friends)?v.friends.slice():[]}}else{me=newMe();isNew=true}}catch(e){me=newMe();onErr(e)}
- const gname=(u.displayName||'').slice(0,40);if(isNew||me.name!==gname){me.name=gname;save()}
- if(isLive(me)){curType=me.type||curType;if(me.sid){try{const s=await getDoc(doc(fs,'users',uid,'sessions',me.sid));const sets=s.exists()&&s.data().sets;if(Array.isArray(sets))curSets=sets.slice()}catch(e){}}}
- render();renderHist();
+ try{const s=await getDoc(doc(fs,'profiles',uid));if(s.exists())me=norm(s.data());else{me=newMe();isNew=true}}catch(e){me=newMe();onErr(e)}
+ const gname=(u.displayName||'').slice(0,40),gphoto=(u.photoURL||'').startsWith('https://')?u.photoURL:'';
+ const fixBest=Math.max(me.best||0,bestRun(me.days));
+ if(isNew||me.name!==gname||me.photo!==gphoto||fixBest!==me.best){me.name=gname;me.photo=gphoto;me.best=fixBest;save()}
+ try{const s=await getDoc(doc(fs,'users',uid,'meta','stats'));if(s.exists()){const v=s.data();stats={ex:(v&&typeof v.ex==='object'&&v.ex)||{}}}}catch(e){}
+ if(isLive(me)){curType=me.type||curType;libCat=TYPE_CAT[curType]||'All';if(me.sid){try{const s=await getDoc(doc(fs,'users',uid,'sessions',me.sid));const sets=s.exists()&&s.data().sets;if(Array.isArray(sets))curSets=sets.slice()}catch(e){}}}
+ render();renderLib();renderHist();
  unsubs.push(onSnapshot(collection(fs,'profiles'),s=>{const o={};s.docs.forEach(x=>{const v=x.data();if(v&&typeof v==='object')o[x.id]=v});
-  if(o[uid]&&!s.metadata.hasPendingWrites){const v=o[uid];me={...me,...v,days:{...(v.days||{})},friends:Array.isArray(v.friends)?v.friends.slice():[]}}
+  if(o[uid]&&!s.metadata.hasPendingWrites){const cur=me;me=norm(o[uid]);if(!me.photo&&cur.photo)me.photo=cur.photo}
   delete o[uid];all=o;render()},e=>onErr(e)));
- unsubs.push(onSnapshot(query(collection(fs,'users',uid,'sessions'),orderBy('start','desc'),limit(12)),s=>{hist=s.docs.map(x=>x.data());renderHist()},()=>{}));
+ unsubs.push(onSnapshot(query(collection(fs,'users',uid,'sessions'),orderBy('start','desc'),limit(30)),s=>{hist=s.docs.map(x=>x.data());renderHist()},()=>{}));
+ unsubs.push(onSnapshot(query(collection(fs,'groups'),where('members','array-contains',uid)),s=>{const o={};s.docs.forEach(x=>{const v=x.data();if(v&&typeof v==='object')o[x.id]=v});groups=o;if(gsel&&!groups[gsel])gsel=null;renderCrews()},e=>{if(e&&e.code==='permission-denied')note('Crews need the new Firestore rules. Publish them in Firebase → Firestore → Rules.')}));
 });
 </script>
 </body></html>
